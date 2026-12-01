@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner_dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/images/banner_light.svg">
-    <img alt="Pypeline logo" src="docs/images/banner_light.svg" width="300px">
+    <img alt="NR-Style logo" src="docs/images/banner_light.svg" width="300px">
   </picture>
 </div>
 
