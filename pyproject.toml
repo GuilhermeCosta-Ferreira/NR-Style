@@ -6,7 +6,7 @@ authors = [
     {name = "GuilhermeCF",email = "guilherme.henriquesdacostaferreira@epfl.ch"}
 ]
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = [
     "matplotlib (>=3.10.9,<4.0.0)",
     "numpy (>=2.4.4,<3.0.0)",
