@@ -32,10 +32,14 @@ def tri_colormap(
 
 
 def tri_alpha_colormap(
-    color_1: AlphaColor, color_2: AlphaColor, color_3: AlphaColor, n_bins: int = 256
+    color_1: AlphaColor,
+    color_2: AlphaColor,
+    color_3: AlphaColor,
+    n_bins: int = 256,
+    cmap_name: str = "tri_alpha_cmap",
 ) -> LinearSegmentedColormap:
     colors = [color_1.rgba, color_2.rgba, color_3.rgba]
-    return LinearSegmentedColormap.from_list("tri_alpha_cmap", colors, N=n_bins)
+    return LinearSegmentedColormap.from_list(cmap_name, colors, N=n_bins)
 
 
 def transparent_to_color_cmap(
