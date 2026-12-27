@@ -1,23 +1,17 @@
 # ================================================================
 # 0. Section: Imports
 # ================================================================
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
 from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
-from matplotlib.colors import Colormap
 from matplotlib.figure import Figure
-from matplotlib.patches import Rectangle
 
 import nrstyle  # pylint: disable=unused-import
-from nrstyle.color import NAMED_COLORS
-from nrstyle.colormaps import presets
 
-ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = ROOT / "outputs"
-README_DIR = ROOT / "docs" / "images"
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "outputs"
 SEED = 646
 WEIGHTS = (
     "Thin",
@@ -157,33 +151,6 @@ def heatmaps(rng: np.random.Generator) -> Figure:
     return fig
 
 
-def named_colors(_: np.random.Generator) -> Figure:
-    fig, ax = plt.subplots(figsize=(8, 3.6))
-
-    for index, (name, code) in enumerate(NAMED_COLORS.items()):
-        row, column = divmod(index, 3)
-        ax.add_patch(Rectangle((column * 1.1, row * 1.5), 1, 0.85, color=name))
-        ax.text(column * 1.1, row * 1.5 + 1.02, name, va="center", size=13)
-        ax.text(column * 1.1 + 1, row * 1.5 + 1.02, code, va="center", ha="right")
-    ax.set(xlim=(0, 3.2), ylim=(2.7, 0))
-    ax.axis("off")
-    return fig
-
-
-def colormaps(_: np.random.Generator) -> Figure:
-    named = {cmap.name: cmap for cmap in presets.REGISTERED_COLORMAPS}
-    imported = {
-        name: cmap
-        for name, cmap in vars(presets).items()
-        if isinstance(cmap, Colormap) and cmap.name not in named
-    }
-    fig, axes = plt.subplots(ncols=2, figsize=(11, 3.6))
-
-    _draw_strips(axes[0], named, 'By name, as in cmap="nr_cmap"')
-    _draw_strips(axes[1], imported, "Imported from nrstyle.colormaps")
-    return fig
-
-
 def typography(_: np.random.Generator) -> Figure:
     fig, ax = plt.subplots(figsize=(10, 6))
     sample = "Δ pressure 12.5 ± 0.3 µm, α β γ σ"
@@ -208,40 +175,20 @@ def main() -> None:
 
     OUTPUT_DIR.mkdir(exist_ok=True)
     for draw in samples:
-        _save(draw, OUTPUT_DIR, note="Synthetic data")
-    _save(typography, OUTPUT_DIR)
-
-    for draw in (named_colors, colormaps):
-        _save(draw, README_DIR)
+        _save(draw, note="Synthetic data")
+    _save(typography)
 
 
 # ──────────────────────────────────────────────────────
 # 1.1 Subsection: Helper Functions
 # ──────────────────────────────────────────────────────
-def _save(
-    draw: Callable[[np.random.Generator], Figure], folder: Path, note: str = ""
-) -> None:
+def _save(draw: Callable[[np.random.Generator], Figure], note: str = "") -> None:
     with plt.rc_context({"figure.constrained_layout.use": True}):
         fig = draw(np.random.default_rng(SEED))
     if note:
         fig.supxlabel(note, size=10, color="grey", x=0.99, ha="right")
-    fig.savefig(folder / f"{draw.__name__}.png", dpi=150)
+    fig.savefig(OUTPUT_DIR / f"{draw.__name__}.png", dpi=150)
     plt.close(fig)
-
-
-def _draw_strips(ax: Axes, cmaps: Mapping[str, Colormap], title: str) -> None:
-    gradient = np.linspace(0, 1, 256).reshape(1, -1)
-    checkers = np.indices((4, 60)).sum(axis=0) % 2
-
-    for row, (name, cmap) in enumerate(cmaps.items()):
-        extent = (0, 1, row + 0.35, row - 0.35)
-        # The checkers show through where a colormap is transparent
-        ax.imshow(checkers, cmap="Greys", vmax=6, extent=extent, aspect="auto")
-        ax.imshow(gradient, cmap=cmap, extent=extent, aspect="auto")
-        ax.text(1.04, row, name, va="center", size=13)
-    ax.set(xlim=(0, 2), ylim=(5.5, -0.5))
-    ax.set_title(title, size=14, loc="left")
-    ax.axis("off")
 
 
 def _smooth_noise(rng: np.random.Generator, shape: tuple[int, int]) -> np.ndarray:

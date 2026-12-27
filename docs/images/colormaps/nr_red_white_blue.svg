@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="28" viewBox="0 0 280 28">
+<linearGradient id="fill">
+<stop offset="0" stop-color="#e63946" stop-opacity="1"/>
+<stop offset="0.03125" stop-color="#e84552" stop-opacity="1"/>
+<stop offset="0.0625" stop-color="#e9525d" stop-opacity="1"/>
+<stop offset="0.09375" stop-color="#eb5e69" stop-opacity="1"/>
+<stop offset="0.125" stop-color="#ec6b74" stop-opacity="1"/>
+<stop offset="0.1562" stop-color="#ee7780" stop-opacity="1"/>
+<stop offset="0.1875" stop-color="#ef848c" stop-opacity="1"/>
+<stop offset="0.2188" stop-color="#f19097" stop-opacity="1"/>
+<stop offset="0.25" stop-color="#f39ca3" stop-opacity="1"/>
+<stop offset="0.2812" stop-color="#f4a9ae" stop-opacity="1"/>
+<stop offset="0.3125" stop-color="#f6b5ba" stop-opacity="1"/>
+<stop offset="0.3438" stop-color="#f7c2c6" stop-opacity="1"/>
+<stop offset="0.375" stop-color="#f9ced1" stop-opacity="1"/>
+<stop offset="0.4062" stop-color="#fadbdd" stop-opacity="1"/>
+<stop offset="0.4375" stop-color="#fce7e9" stop-opacity="1"/>
+<stop offset="0.4688" stop-color="#fef3f4" stop-opacity="1"/>
+<stop offset="0.5" stop-color="#feffff" stop-opacity="1"/>
+<stop offset="0.5312" stop-color="#f0fcfb" stop-opacity="1"/>
+<stop offset="0.5625" stop-color="#e1f9f7" stop-opacity="1"/>
+<stop offset="0.5938" stop-color="#d3f6f4" stop-opacity="1"/>
+<stop offset="0.625" stop-color="#c4f4f0" stop-opacity="1"/>
+<stop offset="0.6562" stop-color="#b6f1ed" stop-opacity="1"/>
+<stop offset="0.6875" stop-color="#a8eee9" stop-opacity="1"/>
+<stop offset="0.7188" stop-color="#99ebe5" stop-opacity="1"/>
+<stop offset="0.75" stop-color="#8be8e2" stop-opacity="1"/>
+<stop offset="0.7812" stop-color="#7ce5de" stop-opacity="1"/>
+<stop offset="0.8125" stop-color="#6ee3da" stop-opacity="1"/>
+<stop offset="0.8438" stop-color="#5fe0d7" stop-opacity="1"/>
+<stop offset="0.875" stop-color="#51ddd3" stop-opacity="1"/>
+<stop offset="0.9062" stop-color="#42dacf" stop-opacity="1"/>
+<stop offset="0.9375" stop-color="#34d7cc" stop-opacity="1"/>
+<stop offset="0.9688" stop-color="#26d4c8" stop-opacity="1"/>
+<stop offset="1" stop-color="#19d2c5" stop-opacity="1"/>
+</linearGradient>
+<rect x="0.5" y="0.5" width="279" height="27" rx="6" fill="url(#fill)" stroke="#808080" stroke-opacity="0.5"/>
+</svg>

@@ -58,13 +58,37 @@ poetry update nrstyle
 
 # Colors and colormaps
 
-After the import, matplotlib knows these colors by name, as in `color="NR_RED"`:
+After the import, matplotlib knows these colors by name, as in `color="NR_RED"`.
 
-![The six named colors with their hex codes](docs/images/named_colors.png)
+| Color | Name | Hex |
+| --- | --- | --- |
+| <img src="docs/images/colors/nr_red.svg" alt="nr_red" width="120"> | `NR_RED` | `#E63946` |
+| <img src="docs/images/colors/nr_light_red.svg" alt="nr_light_red" width="120"> | `NR_LIGHT_RED` | `#FE8E95` |
+| <img src="docs/images/colors/nr_blue.svg" alt="nr_blue" width="120"> | `NR_BLUE` | `#19D2C5` |
+| <img src="docs/images/colors/nr_dark_blue.svg" alt="nr_dark_blue" width="120"> | `NR_DARK_BLUE` | `#12988E` |
+| <img src="docs/images/colors/nr_grey.svg" alt="nr_grey" width="120"> | `NR_GREY` | `#C0C2C3` |
+| <img src="docs/images/colors/nr_dark_bg.svg" alt="nr_dark_bg" width="120"> | `NR_DARK_BG` | `#141414` |
 
-Four of the colormaps also work by name. The others are imported from `nrstyle.colormaps`. Checkers mark where a colormap is transparent.
+Colormaps work by name too, as in `cmap="nr_red_white_blue"`. You can also import them from `nrstyle.colormaps`.
 
-![The ten colormaps drawn as strips](docs/images/colormaps.png)
+**Two-sided**, for data around a middle value, such as a change from zero:
+
+| Colormap | Name | From low to high |
+| --- | --- | --- |
+| <img src="docs/images/colormaps/nr_cmap.svg" alt="nr_cmap" width="280"> | `nr_cmap` | red → black → blue (the default) |
+| <img src="docs/images/colormaps/nr_bi_cmap.svg" alt="nr_bi_cmap" width="280"> | `nr_bi_cmap` | red → blue |
+| <img src="docs/images/colormaps/nr_red_white_blue.svg" alt="nr_red_white_blue" width="280"> | `nr_red_white_blue` | red → white → blue |
+| <img src="docs/images/colormaps/nr_red_grey_blue.svg" alt="nr_red_grey_blue" width="280"> | `nr_red_grey_blue` | red → grey → blue |
+
+**Transparent**, to lay data over an image that stays visible underneath:
+
+| Colormap | Name | From low to high |
+| --- | --- | --- |
+| <img src="docs/images/colormaps/nr_red_transparent.svg" alt="nr_red_transparent" width="280"> | `nr_red_transparent` | clear → red |
+| <img src="docs/images/colormaps/nr_blue_transparent.svg" alt="nr_blue_transparent" width="280"> | `nr_blue_transparent` | clear → blue |
+| <img src="docs/images/colormaps/nr_black_red_transparent.svg" alt="nr_black_red_transparent" width="280"> | `nr_black_red_transparent` | clear → dark → red |
+| <img src="docs/images/colormaps/nr_black_blue_transparent.svg" alt="nr_black_blue_transparent" width="280"> | `nr_black_blue_transparent` | clear → dark → blue |
+| <img src="docs/images/colormaps/nr_red_blue_transparent.svg" alt="nr_red_blue_transparent" width="280"> | `nr_red_blue_transparent` | red → clear → blue |
 
 # Structure
 
@@ -80,4 +104,4 @@ Four of the colormaps also work by name. The others are imported from `nrstyle.c
 
 `color`, `colormaps` and `stats` hold the logic. Only `style` changes matplotlib's global state, and only `images` reads or writes your files.
 
-A new color goes in `color/palette.py`, in `NAMED_COLORS`. A new colormap goes in `colormaps/presets.py`, in `REGISTERED_COLORMAPS`. Both are picked up on import.
+A new color goes in `color/palette.py`, in `NAMED_COLORS`. A new colormap goes in `colormaps/presets.py`, in `TWO_SIDED_COLORMAPS` or `TRANSPARENT_COLORMAPS`. Both are picked up on import.
