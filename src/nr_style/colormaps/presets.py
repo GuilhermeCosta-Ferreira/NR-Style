@@ -19,11 +19,17 @@ from .gradients import (
 # ================================================================
 # 1. Section: Colormaps
 # ================================================================
-alpha_red_cmap_256 = transparent_to_color_cmap(NR_RED)
-alpha_blue_cmap_256 = transparent_to_color_cmap(NR_BLUE)
+alpha_red_cmap_256 = transparent_to_color_cmap(NR_RED, cmap_name="nr_red_transparent")
+alpha_blue_cmap_256 = transparent_to_color_cmap(
+    NR_BLUE, cmap_name="nr_blue_transparent"
+)
 
-alpha_black_red_cmap_256 = transparent_to_color_cmap(NR_RED, "#000000")
-alpha_black_blue_cmap_256 = transparent_to_color_cmap(NR_BLUE, "#000000")
+alpha_black_red_cmap_256 = transparent_to_color_cmap(
+    NR_RED, "#000000", cmap_name="nr_black_red_transparent"
+)
+alpha_black_blue_cmap_256 = transparent_to_color_cmap(
+    NR_BLUE, "#000000", cmap_name="nr_black_blue_transparent"
+)
 
 nr_cmap = tri_colormap("nr_cmap", NR_RED, "#000000", NR_BLUE)
 nr_bi_cmap = bi_colormap("nr_bi_cmap", NR_RED, NR_BLUE)
@@ -34,10 +40,5 @@ rgb_trimap = tri_colormap("red_grey_blue", NR_RED, NR_GREY, NR_BLUE)
 
 t_rgb_map = tri_alpha_colormap(ALPHA_NR_RED, ALPHA_NR_GREY, ALPHA_NR_BLUE)
 
-# Names usable as cmap="..." once the style is on
-REGISTERED_COLORMAPS = {
-    "nr_cmap": nr_cmap,
-    "nr_bi_cmap": nr_bi_cmap,
-    "nr_red_transparent": alpha_red_cmap_256,
-    "nr_blue_transparent": alpha_blue_cmap_256,
-}
+# Usable by name as cmap="..." once the style is on
+REGISTERED_COLORMAPS = (nr_cmap, nr_bi_cmap, alpha_red_cmap_256, alpha_blue_cmap_256)

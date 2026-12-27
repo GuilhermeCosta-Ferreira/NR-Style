@@ -16,5 +16,6 @@ def init_colors() -> None:
 
 
 def init_colormaps() -> None:
-    for name, cmap in REGISTERED_COLORMAPS.items():
-        colormaps.register(cmap, name=name)
+    for cmap in REGISTERED_COLORMAPS:
+        if cmap.name not in colormaps:
+            colormaps.register(cmap)

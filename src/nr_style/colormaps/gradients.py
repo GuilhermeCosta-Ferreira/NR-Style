@@ -32,19 +32,21 @@ def tri_colormap(
 
 
 def tri_alpha_colormap(
-    color_1: AlphaColor, color_2: AlphaColor, color_3: AlphaColor, **kwargs
+    color_1: AlphaColor, color_2: AlphaColor, color_3: AlphaColor, n_bins: int = 256
 ) -> LinearSegmentedColormap:
-    n_bins = kwargs.get("n_bins", 256)
     colors = [color_1.rgba, color_2.rgba, color_3.rgba]
     return LinearSegmentedColormap.from_list("tri_alpha_cmap", colors, N=n_bins)
 
 
 def transparent_to_color_cmap(
-    ending_color: str, starting_color: str = "#FFFFFF", n_bins: int = 256
+    ending_color: str,
+    starting_color: str = "#FFFFFF",
+    n_bins: int = 256,
+    cmap_name: str = "transparent_to_color",
 ) -> LinearSegmentedColormap:
     # Only the start is transparent, its RGB still tints the low values
     colors = [(*hex2rgb(starting_color)[:3], 0), hex2rgb(ending_color)]
-    return LinearSegmentedColormap.from_list("transparent_to_red", colors, N=n_bins)
+    return LinearSegmentedColormap.from_list(cmap_name, colors, N=n_bins)
 
 
 def pick_colors(color_map: Colormap, n_colors: int) -> np.ndarray:
