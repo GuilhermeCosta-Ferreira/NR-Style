@@ -3,7 +3,7 @@
 # ================================================================
 import numpy as np
 
-from nrstyle import init_style
+from nr_style import init_style
 
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors

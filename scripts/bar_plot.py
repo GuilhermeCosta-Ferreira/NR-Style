@@ -4,8 +4,8 @@
 import numpy as np
 from matplotlib import pyplot as plt
 
-from nrstyle import init_style
-from nrstyle.plots import PlotSettings, two_group_stat_bar_plot
+from nr_style import init_style
+from nr_style.plots import PlotSettings, two_group_stat_bar_plot
 
 
 # ================================================================

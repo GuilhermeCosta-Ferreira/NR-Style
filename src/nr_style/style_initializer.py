@@ -72,4 +72,4 @@ def init_style():
     init_colors()
     init_colormaps()
 
-    plt.style.use('src/nrstyle/matplotlib_styles/nr_style_paper.mplstyle')
+    plt.style.use('src/nr_style/matplotlib_styles/nr_style_paper.mplstyle')
