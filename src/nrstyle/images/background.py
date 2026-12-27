@@ -15,6 +15,26 @@ NO_ALPHA_FORMATS = {".jpg", ".jpeg"}
 def remove_color_for_background(
     image_path: str | Path, output_path: str | Path, color_threshold: int = 240
 ) -> None:
+    """Make the white background of an image transparent and save the result.
+
+    Use it before placing an image on a colored figure or slide. A pixel turns
+    transparent when its red, green and blue values all reach the threshold, so
+    white areas inside the subject disappear too.
+
+    Args:
+        image_path: Image to read, in color or grayscale, 8-bit or 16-bit.
+        output_path: Where to save it. Use a format with transparency, like PNG.
+        color_threshold: Lowest value that counts as white, on a 0 to 255 scale
+            even for 16-bit images. Lower it if a pale halo remains.
+
+    Raises:
+        ValueError: If `output_path` is a JPEG, which cannot store transparency.
+        OSError: If the image cannot be read, or the result cannot be written.
+        cv2.error: If `output_path` has no extension, or one OpenCV cannot write.
+
+    Examples:
+        >>> remove_color_for_background("cell.png", "cell_clear.png")  # doctest: +SKIP
+    """
     if Path(output_path).suffix.lower() in NO_ALPHA_FORMATS:
         raise ValueError(f"JPEG cannot store transparency, use PNG: {output_path}")
 

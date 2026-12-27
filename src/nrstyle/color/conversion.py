@@ -11,6 +11,7 @@ import matplotlib.colors as mcolors
 # 1. Section: Functions
 # ================================================================
 def hex2rgb(hex_color: str | tuple) -> tuple:
+    """Convert a color to RGB from 0 to 1. The `#` is optional, tuples pass through."""
     if isinstance(hex_color, tuple):
         return hex_color
 
@@ -23,6 +24,7 @@ def hex2rgb(hex_color: str | tuple) -> tuple:
 def change_lighness(
     color: str | tuple, factor: float = 0.1
 ) -> tuple[float, float, float]:
+    """Add `factor` (-1 to 1, negative darkens) to the HLS lightness of a color."""
     r, g, b = mcolors.to_rgb(color)
     h, light, s = colorsys.rgb_to_hls(r, g, b)
     light = min(1.0, max(0.0, light + factor))

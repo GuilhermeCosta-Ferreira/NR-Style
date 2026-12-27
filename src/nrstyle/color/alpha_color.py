@@ -11,6 +11,12 @@ from .conversion import hex2rgb
 # ================================================================
 @dataclass(frozen=True)
 class AlphaColor:
+    """A color with its own transparency, used to build `tri_alpha_colormap`.
+
+    Attributes:
+        alpha: Opacity, from 0 (invisible) to 1 (solid).
+    """
+
     hex_color: str
     alpha: float = 1.0
 

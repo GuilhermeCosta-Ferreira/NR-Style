@@ -20,6 +20,17 @@ STYLESHEET = (
 # 1. Section: Functions
 # ================================================================
 def init_style() -> None:
+    """Apply the NR style to every figure drawn from now on.
+
+    `import nrstyle` already calls this. Call it yourself only after something
+    resets matplotlib, such as `matplotlib.rcdefaults()` or another stylesheet.
+
+    Examples:
+        >>> import matplotlib
+        >>> import nrstyle
+        >>> matplotlib.rcdefaults()
+        >>> nrstyle.init_style()
+    """
     init_fonts()
 
     # The stylesheet names our colors and colormaps, so they go first
