@@ -35,7 +35,6 @@ nr_cmap = tri_colormap("nr_cmap", NR_RED, "#000000", NR_BLUE)
 nr_bi_cmap = bi_colormap("nr_bi_cmap", NR_RED, NR_BLUE)
 
 rwb_trimap = tri_colormap("red_white_blue", NR_RED, "#FFFFFF", NR_BLUE)
-rbb_trimap = tri_colormap("red_black_blue", NR_RED, "#000000", NR_BLUE)
 rgb_trimap = tri_colormap("red_grey_blue", NR_RED, NR_GREY, NR_BLUE)
 
 t_rgb_map = tri_alpha_colormap(ALPHA_NR_RED, ALPHA_NR_GREY, ALPHA_NR_BLUE)

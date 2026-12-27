@@ -14,5 +14,5 @@ from nrstyle.colormaps import presets
 def test_presets_have_unique_names():
     names = [v.name for v in vars(presets).values() if isinstance(v, Colormap)]
 
-    assert len(names) == 10
+    assert len(names) == 9
     assert len(set(names)) == len(names)
