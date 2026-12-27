@@ -12,6 +12,9 @@ FONTS_DIR = Path(__file__).resolve().parents[1] / "assets" / "fonts"
 # 1. Section: Functions
 # ================================================================
 def init_fonts() -> None:
-    for weight in ("Light", "Regular", "Bold"):
-        path = FONTS_DIR / "Diagramm" / "TTF" / f"Diagramm-{weight}.ttf"
-        font_manager.fontManager.addfont(path)
+    manager = font_manager.fontManager
+    registered = {font.fname for font in manager.ttflist}
+
+    for path in sorted(FONTS_DIR.rglob("*.ttf")):
+        if str(path) not in registered:
+            manager.addfont(path)

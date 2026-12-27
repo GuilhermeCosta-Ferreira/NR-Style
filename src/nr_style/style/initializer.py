@@ -1,10 +1,19 @@
 # ================================================================
 # 0. Section: Imports
 # ================================================================
-from matplotlib import pyplot as plt
+from pathlib import Path
+
+from matplotlib import style
 
 from .fonts import init_fonts
 from .registry import init_colormaps, init_colors
+
+STYLESHEET = (
+    Path(__file__).resolve().parents[1]
+    / "assets"
+    / "stylesheets"
+    / "nr_style_paper.mplstyle"
+)
 
 
 # ================================================================
@@ -17,4 +26,4 @@ def init_style() -> None:
     init_colors()
     init_colormaps()
 
-    plt.style.use("src/nr_style/assets/stylesheets/nr_style_paper.mplstyle")
+    style.use(STYLESHEET)
