@@ -3,7 +3,7 @@
 # ================================================================
 import pytest
 
-from nr_style.stats import p_to_stars
+from nrstyle.stats import p_to_stars
 
 
 # ================================================================

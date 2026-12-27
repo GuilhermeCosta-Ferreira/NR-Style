@@ -9,9 +9,9 @@ from matplotlib.axes import Axes
 from matplotlib.colors import Colormap
 from matplotlib.figure import Figure
 
-import nr_style  # pylint: disable=unused-import
-from nr_style.color import NAMED_COLORS
-from nr_style.colormaps import presets
+import nrstyle  # pylint: disable=unused-import
+from nrstyle.color import NAMED_COLORS
+from nrstyle.colormaps import presets
 
 OUTPUT_DIR = Path(__file__).resolve().parents[1] / "outputs"
 SEED = 646

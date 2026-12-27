@@ -3,7 +3,7 @@
 # ================================================================
 import pytest
 
-from nr_style.color import change_lighness, hex2rgb
+from nrstyle.color import change_lighness, hex2rgb
 
 
 # ================================================================

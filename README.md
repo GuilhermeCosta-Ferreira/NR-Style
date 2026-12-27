@@ -27,14 +27,14 @@ Did you ever had some cool data and wanted to show it like some cool papers do? 
 # Usage
 
 ```python
-import nr_style
+import nrstyle
 from matplotlib import pyplot as plt
 
 plt.plot([1, 2, 3])
 plt.show()
 ```
 
-The import is all you need. It loads the Diagramm font, registers the colors and colormaps, and applies the stylesheet to every figure you draw afterwards. If something resets the style, `nr_style.init_style()` puts it back.
+The import is all you need. It loads the Diagramm font, registers the colors and colormaps, and applies the stylesheet to every figure you draw afterwards. If something resets the style, `nrstyle.init_style()` puts it back.
 
 These names then work anywhere matplotlib takes a color or a colormap:
 

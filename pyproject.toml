@@ -15,9 +15,6 @@ dependencies = [
 ]
 
 
-[tool.poetry]
-packages = [{include = "nr_style", from = "src"}]
-
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
@@ -32,10 +29,10 @@ dev = [
 
 # The custom plot functions are out of scope for now, drop these excludes later
 [tool.black]
-extend-exclude = "src/nr_style/plots/|scripts/bar_plot.py"
+extend-exclude = "src/nrstyle/plots/|scripts/bar_plot.py"
 
 [tool.pylint.main]
-ignore-paths = ["src/nr_style/plots/.*", "scripts/bar_plot.py"]
+ignore-paths = ["src/nrstyle/plots/.*", "scripts/bar_plot.py"]
 
 [tool.pylint."messages control"]
 disable = ["missing-docstring"]
@@ -46,7 +43,7 @@ generated-members = ["cv2.*"]
 
 [tool.pyright]
 include = ["src", "scripts", "tests"]
-exclude = ["src/nr_style/plots", "scripts/bar_plot.py"]
+exclude = ["src/nrstyle/plots", "scripts/bar_plot.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

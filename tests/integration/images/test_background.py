@@ -5,7 +5,7 @@ import cv2
 import numpy as np
 import pytest
 
-from nr_style.images import remove_color_for_background
+from nrstyle.images import remove_color_for_background
 
 
 # ================================================================

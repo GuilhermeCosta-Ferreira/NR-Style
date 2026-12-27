@@ -3,8 +3,8 @@
 # ================================================================
 import pytest
 
-from nr_style.color import NR_BLUE, NR_RED, AlphaColor, hex2rgb
-from nr_style.colormaps import (
+from nrstyle.color import NR_BLUE, NR_RED, AlphaColor, hex2rgb
+from nrstyle.colormaps import (
     pick_colors,
     transparent_to_color_cmap,
     tri_alpha_colormap,

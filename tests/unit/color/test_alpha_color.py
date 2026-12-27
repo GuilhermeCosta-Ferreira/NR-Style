@@ -3,7 +3,7 @@
 # ================================================================
 import pytest
 
-from nr_style.color import NR_BLUE, NR_RED, AlphaColor
+from nrstyle.color import NR_BLUE, NR_RED, AlphaColor
 
 
 # ================================================================

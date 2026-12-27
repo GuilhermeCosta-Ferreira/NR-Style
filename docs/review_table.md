@@ -11,53 +11,53 @@ Tracks which files a person has read and approved.
 
 | File | Checked | Commit |
 | --- | --- | --- |
-| [fonts.py](../src/nr_style/style/fonts.py) |  |  |
-| [initializer.py](../src/nr_style/style/initializer.py) |  |  |
-| [registry.py](../src/nr_style/style/registry.py) |  |  |
+| [fonts.py](../src/nrstyle/style/fonts.py) |  |  |
+| [initializer.py](../src/nrstyle/style/initializer.py) |  |  |
+| [registry.py](../src/nrstyle/style/registry.py) |  |  |
 
 ## `color`
 
 | File | Checked | Commit |
 | --- | --- | --- |
-| [alpha_color.py](../src/nr_style/color/alpha_color.py) |  |  |
-| [conversion.py](../src/nr_style/color/conversion.py) |  |  |
-| [palette.py](../src/nr_style/color/palette.py) |  |  |
+| [alpha_color.py](../src/nrstyle/color/alpha_color.py) |  |  |
+| [conversion.py](../src/nrstyle/color/conversion.py) |  |  |
+| [palette.py](../src/nrstyle/color/palette.py) |  |  |
 
 ## `colormaps`
 
 | File | Checked | Commit |
 | --- | --- | --- |
-| [gradients.py](../src/nr_style/colormaps/gradients.py) |  |  |
-| [presets.py](../src/nr_style/colormaps/presets.py) |  |  |
-| [preview.py](../src/nr_style/colormaps/preview.py) |  |  |
+| [gradients.py](../src/nrstyle/colormaps/gradients.py) |  |  |
+| [presets.py](../src/nrstyle/colormaps/presets.py) |  |  |
+| [preview.py](../src/nrstyle/colormaps/preview.py) |  |  |
 
 ## `images`
 
 | File | Checked | Commit |
 | --- | --- | --- |
-| [background.py](../src/nr_style/images/background.py) |  |  |
+| [background.py](../src/nrstyle/images/background.py) |  |  |
 
 ## `stats`
 
 | File | Checked | Commit |
 | --- | --- | --- |
-| [significance.py](../src/nr_style/stats/significance.py) |  |  |
+| [significance.py](../src/nrstyle/stats/significance.py) |  |  |
 
 ## `plots`
 
 | File | Checked | Commit |
 | --- | --- | --- |
-| [labeled_plot.py](../src/nr_style/plots/labeled_plot.py) |  |  |
-| [line_plots.py](../src/nr_style/plots/line_plots.py) |  |  |
-| [PlotSettings.py](../src/nr_style/plots/PlotSettings.py) |  |  |
-| [bar_plot/bar_helpers.py](../src/nr_style/plots/bar_plot/bar_helpers.py) |  |  |
-| [bar_plot/bar_plot.py](../src/nr_style/plots/bar_plot/bar_plot.py) |  |  |
-| [bar_plot/stat_bar_plot.py](../src/nr_style/plots/bar_plot/stat_bar_plot.py) |  |  |
-| [features/grad_bar.py](../src/nr_style/plots/features/grad_bar.py) |  |  |
-| [features/legend.py](../src/nr_style/plots/features/legend.py) |  |  |
+| [labeled_plot.py](../src/nrstyle/plots/labeled_plot.py) |  |  |
+| [line_plots.py](../src/nrstyle/plots/line_plots.py) |  |  |
+| [PlotSettings.py](../src/nrstyle/plots/PlotSettings.py) |  |  |
+| [bar_plot/bar_helpers.py](../src/nrstyle/plots/bar_plot/bar_helpers.py) |  |  |
+| [bar_plot/bar_plot.py](../src/nrstyle/plots/bar_plot/bar_plot.py) |  |  |
+| [bar_plot/stat_bar_plot.py](../src/nrstyle/plots/bar_plot/stat_bar_plot.py) |  |  |
+| [features/grad_bar.py](../src/nrstyle/plots/features/grad_bar.py) |  |  |
+| [features/legend.py](../src/nrstyle/plots/features/legend.py) |  |  |
 
 ## `assets`
 
 | File | Checked | Commit |
 | --- | --- | --- |
-| [stylesheets/nr_style_paper.mplstyle](../src/nr_style/assets/stylesheets/nr_style_paper.mplstyle) |  |  |
+| [stylesheets/nr_style_paper.mplstyle](../src/nrstyle/assets/stylesheets/nr_style_paper.mplstyle) |  |  |

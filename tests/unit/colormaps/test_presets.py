@@ -4,7 +4,7 @@
 import pytest
 from matplotlib.colors import Colormap
 
-from nr_style.colormaps import presets
+from nrstyle.colormaps import presets
 
 
 # ================================================================

@@ -10,8 +10,8 @@ from matplotlib import font_manager
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 
-from nr_style import init_style
-from nr_style.style.fonts import FONTS_DIR
+from nrstyle import init_style
+from nrstyle.style.fonts import FONTS_DIR
 
 
 # ================================================================
@@ -20,7 +20,7 @@ from nr_style.style.fonts import FONTS_DIR
 @pytest.mark.integration
 def test_import_applies_the_style_from_any_folder(tmp_path):
     code = (
-        "import nr_style, matplotlib as mpl;"
+        "import nrstyle, matplotlib as mpl;"
         "print(mpl.rcParams['image.cmap'], mpl.rcParams['font.family'][0])"
     )
     result = subprocess.run(
