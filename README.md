@@ -24,6 +24,36 @@
 
 Did you ever had some cool data and wanted to show it like some cool papers do? This package will help you on this! It simplifies to just an one liner that can make you some cool plots! It also comes with it's own plotting functions!
 
+# Installation
+
+NR-Style installs straight from GitHub. It needs Python 3.14 or newer, and with Poetry your own project has to require that too.
+
+With pip:
+
+```bash
+pip install "git+https://github.com/GuilhermeCosta-Ferreira/NR-Style.git"
+```
+
+With Poetry:
+
+```bash
+poetry add "git+https://github.com/GuilhermeCosta-Ferreira/NR-Style.git"
+```
+
+To pick a branch, tag or commit, add it at the end of the address, after `@` for pip or `#` for Poetry:
+
+```bash
+pip install "git+https://github.com/GuilhermeCosta-Ferreira/NR-Style.git@main"
+poetry add "git+https://github.com/GuilhermeCosta-Ferreira/NR-Style.git#main"
+```
+
+To update later:
+
+```bash
+pip install --force-reinstall --no-deps "git+https://github.com/GuilhermeCosta-Ferreira/NR-Style.git"
+poetry update nrstyle
+```
+
 # Usage
 
 ```python
