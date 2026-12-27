@@ -220,3 +220,6 @@ __marimo__/
 
 # Figures from scripts/sample_plots.py
 outputs/
+
+# Local notes for AI tools, at the root and in docs/
+CLAUDE.md
