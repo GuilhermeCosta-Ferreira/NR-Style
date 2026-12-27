@@ -1,9 +1,7 @@
 # ================================================================
-# 0. Section: IMPORTS
+# 0. Section: Imports
 # ================================================================
-from .AlphaColor import AlphaColor
-
-
+from .alpha_color import AlphaColor
 
 # ================================================================
 # 1. Section: Colors
@@ -15,6 +13,15 @@ NR_DARK_BG = "#141414"
 NR_BLUE = "#19D2C5"
 NR_DARK_BLUE = "#12988E"
 
+# Names usable as any matplotlib color once the style is on
+NAMED_COLORS = {
+    "NR_RED": NR_RED,
+    "NR_LIGHT_RED": NR_LIGHT_RED,
+    "NR_GREY": NR_GREY,
+    "NR_DARK_BG": NR_DARK_BG,
+    "NR_BLUE": NR_BLUE,
+    "NR_DARK_BLUE": NR_DARK_BLUE,
+}
 
 # ──────────────────────────────────────────────────────
 # 1.1 Subsection: Alpha Versions

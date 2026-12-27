@@ -217,3 +217,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .DS_Store
+
+# Figures from scripts/sample_plots.py
+outputs/
+
+# Local notes for AI tools, at the root and in docs/
+CLAUDE.md
