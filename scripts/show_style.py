@@ -1,21 +1,18 @@
 # ================================================================
-# 0. Section: IMPORTS
+# 0. Section: Imports
 # ================================================================
-import numpy as np
-
-from nr_style import init_style
-
-import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Circle, Rectangle
 
-from matplotlib.patches import Rectangle, Circle
+import nr_style  # pylint: disable=unused-import
 
 
 # ================================================================
 # 1. Section: Functions
 # ================================================================
 def plot_scatter(ax, prng, nb_samples=100):
-    """Scatter plot."""
     for mu, sigma, marker in [(-0.5, 0.75, "o"), (0.75, 1.0, "s")]:
         x, y = prng.normal(loc=mu, scale=sigma, size=(2, nb_samples))
         ax.plot(x, y, ls="none", marker=marker)
@@ -25,7 +22,6 @@ def plot_scatter(ax, prng, nb_samples=100):
 
 
 def plot_colored_lines(ax):
-    """Plot lines with colors following the style color cycle."""
     t = np.linspace(-10, 10, 100)
 
     def sigmoid(t, t0):
@@ -41,9 +37,8 @@ def plot_colored_lines(ax):
 
 
 def plot_bar_graphs(ax, prng, min_value=5, max_value=25, nb_samples=5):
-    """Plot two bar graphs side by side, with letters as x-tick labels."""
     x = np.arange(nb_samples)
-    ya, yb = prng.randint(min_value, max_value, size=(2, nb_samples))
+    ya, yb = prng.integers(min_value, max_value, size=(2, nb_samples))
     width = 0.25
     ax.bar(x, ya, width)
     ax.bar(x + width, yb, width, color="C2")
@@ -52,14 +47,7 @@ def plot_bar_graphs(ax, prng, min_value=5, max_value=25, nb_samples=5):
 
 
 def plot_colored_circles(ax, prng, nb_samples=15):
-    """
-    Plot circle patches.
-
-    NB: draws a fixed amount of samples, rather than using the length of
-    the color cycle, because different styles may have different numbers
-    of colors.
-    """
-    for sty_dict, j in zip(plt.rcParams["axes.prop_cycle"](), range(nb_samples)):
+    for sty_dict, _ in zip(plt.rcParams["axes.prop_cycle"](), range(nb_samples)):
         ax.add_patch(
             Circle(prng.normal(scale=3, size=2), radius=1.0, color=sty_dict["color"])
         )
@@ -75,8 +63,7 @@ def plot_colored_circles(ax, prng, nb_samples=15):
 
 
 def plot_image_and_patch(ax, prng, size=(20, 20)):
-    """Plot an image with random values and superimpose a circular patch."""
-    values = prng.random_sample(size=size)
+    values = prng.random(size=size)
     ax.imshow(values, interpolation="none")
     c = Circle((5, 5), radius=5, label="patch")
     ax.add_patch(c)
@@ -86,7 +73,6 @@ def plot_image_and_patch(ax, prng, size=(20, 20)):
 
 
 def plot_histograms(ax, prng, nb_samples=10000):
-    """Plot 4 histograms and a text annotation."""
     params = ((10, 10), (4, 12), (50, 12), (6, 55))
     for a, b in params:
         values = prng.beta(a, b, size=nb_samples)
@@ -100,26 +86,24 @@ def plot_histograms(ax, prng, nb_samples=10000):
         textcoords=ax.transAxes,
         va="top",
         ha="right",
-        bbox=dict(boxstyle="round", alpha=0.2),
-        arrowprops=dict(
-            arrowstyle="->", connectionstyle="angle,angleA=-95,angleB=35,rad=10"
-        ),
+        bbox={"boxstyle": "round", "alpha": 0.2},
+        arrowprops={
+            "arrowstyle": "->",
+            "connectionstyle": "angle,angleA=-95,angleB=35,rad=10",
+        },
     )
     return ax
 
 
 def show_style(style_label=""):
-    """Setup and plot the demonstration figure with a given style."""
-    # Use a dedicated RandomState instance to draw the same "random" values
-    # across the different figures.
-    prng = np.random.RandomState(96917002)
+    # A fixed seed draws the same values for every style
+    prng = np.random.default_rng(96917002)
 
     fig, axs = plt.subplots(
         ncols=6, nrows=1, num=style_label, figsize=(14.8, 2.8), layout="constrained"
     )
 
-    # make a suptitle, in the same style for all subfigures,
-    # except those with dark backgrounds, which get a lighter color:
+    # Dark backgrounds need a lighter title
     background_color = mcolors.rgb_to_hsv(
         mcolors.to_rgb(plt.rcParams["figure.facecolor"])
     )[2]
@@ -153,8 +137,4 @@ def show_style(style_label=""):
 
 
 if __name__ == "__main__":
-    init_style()
-    np.random.seed(19680801)
-
-    # Plot a demonstration figure for every available style sheet.
     show_style(style_label="nr_style_paper.mplstyle")
