@@ -31,12 +31,6 @@ Tracks which files a person has read and approved.
 | [presets.py](../src/nrstyle/colormaps/presets.py) |  |  |
 | [preview.py](../src/nrstyle/colormaps/preview.py) |  |  |
 
-## `images`
-
-| File | Checked | Commit |
-| --- | --- | --- |
-| [background.py](../src/nrstyle/images/background.py) |  |  |
-
 ## `stats`
 
 | File | Checked | Commit |
@@ -74,7 +68,6 @@ Tracks which files a person has read and approved.
 
 | File | Checked | Commit |
 | --- | --- | --- |
-| [integration/images/test_background.py](../tests/integration/images/test_background.py) |  |  |
 | [integration/style/test_initializer.py](../tests/integration/style/test_initializer.py) |  |  |
 | [unit/color/test_alpha_color.py](../tests/unit/color/test_alpha_color.py) |  |  |
 | [unit/color/test_conversion.py](../tests/unit/color/test_conversion.py) |  |  |

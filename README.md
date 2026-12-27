@@ -97,11 +97,10 @@ Colormaps work by name too, as in `cmap="nr_red_white_blue"`. You can also impor
 | `style` | Applies everything to matplotlib: fonts, names, stylesheet |
 | `color` | Palette and color conversions |
 | `colormaps` | Gradient builders and the ready-made colormaps |
-| `images` | Background removal for image files |
 | `stats` | Significance stars |
 | `plots` | Custom plot functions |
 | `assets` | Font files and the stylesheet |
 
-`color`, `colormaps` and `stats` hold the logic. Only `style` changes matplotlib's global state, and only `images` reads or writes your files.
+`color`, `colormaps` and `stats` hold the logic. Only `style` changes matplotlib's global state.
 
 A new color goes in `color/palette.py`, in `NAMED_COLORS`. A new colormap goes in `colormaps/presets.py`, in `TWO_SIDED_COLORMAPS` or `TRANSPARENT_COLORMAPS`. Both are picked up on import.
