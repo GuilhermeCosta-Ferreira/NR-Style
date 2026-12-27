@@ -5,7 +5,7 @@ Tracks which files a person has read and approved.
 - **Checked**: put an `x` once you have reviewed the file. Only people fill this column, never an AI tool.
 - **Commit**: the short hash of the commit you reviewed. If the file has changed since that commit, the check no longer counts.
 
-`__init__.py` files and the font binaries are left out.
+`__init__.py` files, the font binaries and `poetry.lock` are left out.
 
 ## `style`
 
@@ -61,3 +61,23 @@ Tracks which files a person has read and approved.
 | File | Checked | Commit |
 | --- | --- | --- |
 | [stylesheets/nr_style_paper.mplstyle](../src/nrstyle/assets/stylesheets/nr_style_paper.mplstyle) |  |  |
+
+## Boilerplate
+
+| File | Checked | Commit |
+| --- | --- | --- |
+| [pyproject.toml](../pyproject.toml) |  |  |
+| [Makefile](../Makefile) |  |  |
+| [.gitignore](../.gitignore) |  |  |
+
+## `tests`
+
+| File | Checked | Commit |
+| --- | --- | --- |
+| [integration/images/test_background.py](../tests/integration/images/test_background.py) |  |  |
+| [integration/style/test_initializer.py](../tests/integration/style/test_initializer.py) |  |  |
+| [unit/color/test_alpha_color.py](../tests/unit/color/test_alpha_color.py) |  |  |
+| [unit/color/test_conversion.py](../tests/unit/color/test_conversion.py) |  |  |
+| [unit/colormaps/test_gradients.py](../tests/unit/colormaps/test_gradients.py) |  |  |
+| [unit/colormaps/test_presets.py](../tests/unit/colormaps/test_presets.py) |  |  |
+| [unit/stats/test_significance.py](../tests/unit/stats/test_significance.py) |  |  |
