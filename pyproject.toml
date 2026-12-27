@@ -18,3 +18,34 @@ dependencies = [
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "black (>=26.12.0,<27.0.0)",
+    "pylint (>=4.2.1,<5.0.0)",
+    "pyright[nodejs] (>=1.1.414,<2.0.0)",
+    "pytest (>=9.2.0,<10.0.0)"
+]
+
+# The custom plot functions are out of scope for now, drop these excludes later
+[tool.black]
+extend-exclude = "src/nrstyle/plots/|scripts/bar_plot.py"
+
+[tool.pylint.main]
+ignore-paths = ["src/nrstyle/plots/.*", "scripts/bar_plot.py"]
+extension-pkg-allow-list = ["cv2"]
+
+[tool.pylint."messages control"]
+disable = ["missing-docstring"]
+
+[tool.pyright]
+include = ["src", "scripts", "tests"]
+exclude = ["src/nrstyle/plots", "scripts/bar_plot.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config --import-mode=importlib"
+markers = [
+    "unit: fast checks on a single module",
+    "integration: checks that touch the filesystem or a fresh interpreter",
+]
