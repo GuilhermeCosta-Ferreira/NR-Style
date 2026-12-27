@@ -36,10 +36,13 @@ extend-exclude = "src/nr_style/plots/|scripts/bar_plot.py"
 
 [tool.pylint.main]
 ignore-paths = ["src/nr_style/plots/.*", "scripts/bar_plot.py"]
-extension-pkg-allow-list = ["cv2"]
 
 [tool.pylint."messages control"]
 disable = ["missing-docstring"]
+
+# cv2 fills its namespace at runtime, pyright still checks it through stubs
+[tool.pylint.typecheck]
+generated-members = ["cv2.*"]
 
 [tool.pyright]
 include = ["src", "scripts", "tests"]
