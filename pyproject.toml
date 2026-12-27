@@ -51,6 +51,7 @@ exclude = ["src/nr_style/plots", "scripts/bar_plot.py"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers --strict-config --import-mode=importlib"
+filterwarnings = ["error"]
 markers = [
     "unit: fast checks on a single module",
     "integration: checks that touch the filesystem or a fresh interpreter",
