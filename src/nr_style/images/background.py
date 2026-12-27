@@ -1,25 +1,36 @@
 # ================================================================
 # 0. Section: Imports
 # ================================================================
-from typing import cast
+from pathlib import Path
 
 import cv2
 import numpy as np
-from cv2.typing import MatLike
+
+NO_ALPHA_FORMATS = {".jpg", ".jpeg"}
 
 
 # ================================================================
 # 1. Section: Functions
 # ================================================================
 def remove_color_for_background(
-    image_path: str, output_path: str, color_threshold: int = 240
+    image_path: str | Path, output_path: str | Path, color_threshold: int = 240
 ) -> None:
-    img = cast(MatLike, cv2.imread(image_path, cv2.IMREAD_UNCHANGED))
+    if Path(output_path).suffix.lower() in NO_ALPHA_FORMATS:
+        raise ValueError(f"JPEG cannot store transparency, use PNG: {output_path}")
 
-    if img.shape[2] == 3:
+    img = cv2.imread(str(image_path), cv2.IMREAD_UNCHANGED)
+    if img is None:
+        raise OSError(f"Could not read image: {image_path}")
+
+    if img.ndim == 2:
+        img = cv2.cvtColor(img, cv2.COLOR_GRAY2BGRA)
+    elif img.shape[2] == 3:
         img = cv2.cvtColor(img, cv2.COLOR_BGR2BGRA)
 
-    mask = np.all(img[:, :, :3] >= color_threshold, axis=2)
+    # The threshold is on a 0-255 scale, 16-bit images go up to 65535
+    scale = 257 if img.dtype == np.uint16 else 1
+    mask = np.all(img[:, :, :3] >= color_threshold * scale, axis=2)
     img[mask, 3] = 0
 
-    cv2.imwrite(output_path, img)
+    if not cv2.imwrite(str(output_path), img):
+        raise OSError(f"Could not write image: {output_path}")
