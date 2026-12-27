@@ -9,8 +9,11 @@ from .conversion import hex2rgb
 # ================================================================
 # 1. Section: Classes
 # ================================================================
-@dataclass
+@dataclass(frozen=True)
 class AlphaColor:
-    def __init__(self, hex_color: str, alpha: float = 1.0):
-        self.r, self.g, self.b = hex2rgb(hex_color)
-        self.a = alpha
+    hex_color: str
+    alpha: float = 1.0
+
+    @property
+    def rgba(self) -> tuple[float, ...]:
+        return (*hex2rgb(self.hex_color), self.alpha)

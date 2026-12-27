@@ -35,7 +35,7 @@ def tri_alpha_colormap(
     color_1: AlphaColor, color_2: AlphaColor, color_3: AlphaColor, **kwargs
 ) -> LinearSegmentedColormap:
     n_bins = kwargs.get("n_bins", 256)
-    colors = [(c.r, c.g, c.b, c.a) for c in (color_1, color_2, color_3)]
+    colors = [color_1.rgba, color_2.rgba, color_3.rgba]
     return LinearSegmentedColormap.from_list("tri_alpha_cmap", colors, N=n_bins)
 
 
