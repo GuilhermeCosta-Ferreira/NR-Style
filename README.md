@@ -56,6 +56,16 @@ poetry update nrstyle
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to use the package once it is installed, and how to work on it.
 
+# Colors and colormaps
+
+After the import, matplotlib knows these colors by name, as in `color="NR_RED"`:
+
+![The six named colors with their hex codes](docs/images/named_colors.png)
+
+Four of the colormaps also work by name. The others are imported from `nrstyle.colormaps`. Checkers mark where a colormap is transparent.
+
+![The ten colormaps drawn as strips](docs/images/colormaps.png)
+
 # Structure
 
 | Submodule | What it holds |

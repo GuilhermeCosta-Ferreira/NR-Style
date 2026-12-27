@@ -19,7 +19,7 @@ These names then work anywhere matplotlib takes a color or a colormap:
 | Colors | `NR_RED`, `NR_LIGHT_RED`, `NR_BLUE`, `NR_DARK_BLUE`, `NR_GREY`, `NR_DARK_BG` |
 | Colormaps | `nr_cmap` (default), `nr_bi_cmap`, `nr_red_transparent`, `nr_blue_transparent` |
 
-To see the style on fake data, run `poetry run python scripts/sample_plots.py`. The figures land in `outputs/`.
+To see the style on fake data, run `poetry run python scripts/sample_plots.py`. The figures land in `outputs/`. The script also redraws the color and colormap figures of the README, so run it again after changing either.
 
 ## Development
 
